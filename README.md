@@ -2,6 +2,12 @@
 
 A full-stack e-commerce web application built with **Node.js, Express.js, MongoDB, Mongoose, JWT authentication**, and a responsive **vanilla HTML, CSS & JavaScript** frontend.
 
+## Live Demo
+- **Storefront**: https://ecommerce-web-app-i0q1.onrender.com
+- **API Health Check**: https://ecommerce-web-app-i0q1.onrender.com/api/health
+
+> *Note: Free-tier Render instances may take ~30–60 seconds to wake up on the first request.*
+
 ---
 
 ## Key Features

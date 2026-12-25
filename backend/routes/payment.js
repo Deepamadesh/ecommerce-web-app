@@ -1,30 +1,31 @@
 const router = require('express').Router();
 const { protect } = require('../middleware/auth');
 
-// Simulate payment processing (replace with real Stripe in production)
+// Test-mode payment intent simulation — NEVER accepts or stores raw card numbers/CVVs.
 router.post('/process', protect, async (req, res) => {
-  const { cardNumber, expiry, cvv, amount } = req.body;
+  const { method = 'card_test', amount, simulateOutcome = 'success' } = req.body;
+  const numAmount = Number(amount);
 
-  // Basic validation
-  if (!cardNumber || !expiry || !cvv)
-    return res.status(400).json({ message: 'Card details required' });
-  if (cardNumber.replace(/\s/g, '').length !== 16)
-    return res.status(400).json({ message: 'Invalid card number' });
-  if (!/^\d{2}\/\d{2}$/.test(expiry))
-    return res.status(400).json({ message: 'Invalid expiry format (MM/YY)' });
+  if (!Number.isFinite(numAmount) || numAmount <= 0) {
+    return res.status(400).json({ message: 'Valid payment amount is required.' });
+  }
+  if (!['card_test', 'upi_test', 'cod'].includes(method)) {
+    return res.status(400).json({ message: 'Unsupported payment method.' });
+  }
 
-  // Simulate decline for test card 4000000000000002
-  if (cardNumber.replace(/\s/g, '') === '4000000000000002')
-    return res.status(402).json({ message: 'Card declined' });
+  await new Promise(r => setTimeout(r, 400));
 
-  // Simulate processing delay
-  await new Promise(r => setTimeout(r, 800));
+  if (method !== 'cod' && simulateOutcome === 'decline') {
+    return res.status(402).json({ message: 'Test payment declined. Please try again or choose Cash on Delivery.' });
+  }
 
   res.json({
     success: true,
-    transactionId: 'TXN-' + Date.now(),
-    amount,
-    message: 'Payment successful'
+    mode: 'test',
+    method,
+    transactionId: method === 'cod' ? '' : `TXN-TEST-${Date.now()}`,
+    amount: Number(numAmount.toFixed(2)),
+    message: method === 'cod' ? 'Cash on Delivery selected' : 'Test payment authorized successfully'
   });
 });
 

@@ -1,22 +1,52 @@
 require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
+const connectDB = require('./config/db');
+const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
-app.use(cors({ origin: '*', methods: ['GET','POST','PUT','DELETE'], allowedHeaders: ['Content-Type','Authorization'] }));
-app.use(express.json());
 
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch(err => console.error('DB error:', err));
+// Middleware
+const allowedOrigin = process.env.CLIENT_ORIGIN || '*';
+app.use(cors({
+  origin: allowedOrigin === '*' ? '*' : allowedOrigin.split(',').map(s => s.trim()),
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+app.use(express.json({ limit: '1mb' }));
 
+// Health check
+app.get('/api/health', (_req, res) => {
+  res.json({ status: 'ok', service: 'ShopEase API', timestamp: new Date().toISOString() });
+});
+
+// API Routes
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/products', require('./routes/products'));
+app.use('/api/categories', require('./routes/categories'));
 app.use('/api/orders', require('./routes/orders'));
 app.use('/api/reviews', require('./routes/reviews'));
 app.use('/api/payment', require('./routes/payment'));
+app.use('/api/admin', require('./routes/admin'));
+app.use('/api/newsletter', require('./routes/newsletter'));
 
-app.listen(process.env.PORT, () =>
-  console.log(`Server running on port ${process.env.PORT}`)
-);
+// Serve frontend statically for convenient local development
+const frontendPath = path.join(__dirname, '..', 'frontend');
+app.use(express.static(frontendPath));
+
+// Error handling
+app.use('/api', notFound);
+app.use(errorHandler);
+
+const PORT = process.env.PORT || 5000;
+
+if (require.main === module) {
+  connectDB().then(() => {
+    app.listen(PORT, () => {
+      console.log(`ShopEase server running at http://localhost:${PORT}`);
+    });
+  });
+}
+
+module.exports = app;

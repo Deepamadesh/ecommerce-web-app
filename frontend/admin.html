@@ -75,9 +75,14 @@
     }
   </style>
 </head>
-<body>
+<body class="admin-body">
   <!-- Dedicated Admin Topbar -->
   <header class="admin-topbar">
+    <div class="glitter-layer" aria-hidden="true">
+      <span class="glitter-star" style="top:18%;left:26%;--s:13px;--d:2.4s;--delay:0.2s">✦</span>
+      <span class="glitter-dot" style="top:58%;left:52%;--d:2.8s;--delay:0.7s"></span>
+      <span class="glitter-star" style="top:24%;left:72%;--s:12px;--d:3.1s;--delay:1.1s">✧</span>
+    </div>
     <div class="container admin-topbar-inner">
       <div style="display:flex;align-items:center;gap:0.85rem">
         <a href="/admin" class="logo">
@@ -99,6 +104,16 @@
   <main>
     <!-- Standalone Admin Login Gate -->
     <section id="admin-login-screen" class="admin-auth-screen" style="display:none">
+      <div class="glitter-layer" aria-hidden="true">
+        <span class="glitter-star" style="top:14%;left:10%;--s:20px;--d:2.5s;--delay:0.1s">✦</span>
+        <span class="glitter-star" style="top:20%;left:86%;--s:18px;--d:3.0s;--delay:0.6s">✦</span>
+        <span class="glitter-star" style="top:76%;left:12%;--s:16px;--d:2.8s;--delay:1.2s">✧</span>
+        <span class="glitter-star" style="top:82%;left:88%;--s:22px;--d:3.3s;--delay:0.4s">✦</span>
+        <span class="glitter-dot" style="top:28%;left:24%;--d:2.7s;--delay:0.8s"></span>
+        <span class="glitter-dot" style="top:64%;left:20%;--d:3.1s;--delay:0.3s"></span>
+        <span class="glitter-dot" style="top:34%;left:78%;--d:2.6s;--delay:1.0s"></span>
+        <span class="glitter-dot" style="top:70%;left:74%;--d:3.4s;--delay:0.5s"></span>
+      </div>
       <div class="admin-auth-card">
         <div class="section-eyebrow" style="margin-bottom:0.4rem">Restricted Access</div>
         <h1>Admin Sign In</h1>
@@ -115,7 +130,7 @@
               <button type="button" class="password-toggle" onclick="toggleAdminPwd(this)">Show</button>
             </div>
           </div>
-          <button type="submit" id="al-submit" class="btn btn-primary btn-lg btn-block">Sign In to Admin</button>
+          <button type="submit" id="al-submit" class="btn btn-primary btn-lg btn-block btn-shine">Sign In to Admin</button>
         </form>
         <p id="admin-auth-msg" class="form-msg"></p>
       </div>

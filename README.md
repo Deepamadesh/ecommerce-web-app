@@ -2,8 +2,12 @@
 
 A full-stack e-commerce web application built with **Node.js, Express.js, MongoDB, Mongoose, JWT authentication**, and a responsive **vanilla HTML, CSS & JavaScript** frontend.
 
+## Live Demo
+- **Storefront**: https://ecommerce-web-app-main.vercel.app
+- **API Health Check**: https://ecommerce-web-app-main.vercel.app/api/health
+
 ## Deployment
-Ready for one-click deployment on **Vercel** (`vercel.json` + `api/index.js` serverless entry point included).
+Deployed on **Vercel** (`vercel.json` + `api/index.js` serverless entry point included).
 
 Set these environment variables in your Vercel project settings:
 - `MONGO_URI`

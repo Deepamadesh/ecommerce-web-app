@@ -142,7 +142,7 @@ function navigate(page) {
   hideSuggestions();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  if (page === 'home') loadHome();
+  if (page === 'home') loadHome().then(initScrollReveal);
   if (page === 'shop') loadShopProducts();
   if (page === 'cart') renderCart();
   if (page === 'wishlist') loadWishlistPage();
@@ -750,6 +750,9 @@ async function toggleWishlist(productId, btn, isTextBtn = false) {
     } else {
       btn.classList.toggle('active', nowIn);
       btn.textContent = nowIn ? '♥' : '♡';
+      btn.classList.remove('pop');
+      void btn.offsetWidth;
+      btn.classList.add('pop');
     }
   }
   toast(nowIn ? 'Saved to wishlist ♥' : 'Removed from wishlist');
@@ -1527,6 +1530,41 @@ async function toggleUserActive(id, isActive) {
   } catch (err) { toast(err.message, 'error'); }
 }
 
+// ── Scroll-Reveal & Sticky Navbar Polish ─────────────────────
+let revealObserver = null;
+function initScrollReveal() {
+  const targets = document.querySelectorAll(
+    '#page-home .trust-item, #page-home .section-header, #page-home .category-card, ' +
+    '#page-home .promo-banner, #page-home .testimonial-card, #page-home .newsletter-box, ' +
+    '#page-home .product-card'
+  );
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+  }
+  targets.forEach((el, idx) => {
+    if (!el.classList.contains('is-visible')) {
+      el.classList.add('reveal');
+      el.style.setProperty('--reveal-delay', `${(idx % 4) * 0.06}s`);
+      revealObserver.observe(el);
+    }
+  });
+}
+
+window.addEventListener('scroll', () => {
+  document.querySelector('.navbar')?.classList.toggle('scrolled', window.scrollY > 12);
+}, { passive: true });
+
 // ── Init ─────────────────────────────────────────────────────
 updateNav();
-loadHome();
+loadHome().then(initScrollReveal);

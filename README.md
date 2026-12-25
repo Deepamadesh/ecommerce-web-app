@@ -5,7 +5,6 @@ A full-stack e-commerce web application built with **Node.js, Express.js, MongoD
 ## Live Demo
 - **Storefront**: https://ecommerce-web-app-main.vercel.app
 - **Admin Portal**: https://ecommerce-web-app-main.vercel.app/admin
-- **API Health Check**: https://ecommerce-web-app-main.vercel.app/api/health
 
 ## Deployment
 Deployed on **Vercel** (`vercel.json` + `api/index.js` serverless entry point included).

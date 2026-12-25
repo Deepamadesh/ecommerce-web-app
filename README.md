@@ -2,11 +2,14 @@
 
 A full-stack e-commerce web application built with **Node.js, Express.js, MongoDB, Mongoose, JWT authentication**, and a responsive **vanilla HTML, CSS & JavaScript** frontend.
 
-## Live Demo
-- **Storefront**: https://ecommerce-web-app-i0q1.onrender.com
-- **API Health Check**: https://ecommerce-web-app-i0q1.onrender.com/api/health
+## Deployment
+Ready for one-click deployment on **Vercel** (`vercel.json` + `api/index.js` serverless entry point included).
 
-> *Note: Free-tier Render instances may take ~30–60 seconds to wake up on the first request.*
+Set these environment variables in your Vercel project settings:
+- `MONGO_URI`
+- `JWT_SECRET`
+- `CLIENT_ORIGIN` (optional, defaults to `*`)
+- `EMAIL_USER` / `EMAIL_PASS` (optional Gmail notifications)
 
 ---
 

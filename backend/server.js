@@ -42,11 +42,13 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 
 if (require.main === module) {
-  connectDB().then(() => {
-    app.listen(PORT, () => {
-      console.log(`ShopEase server running at http://localhost:${PORT}`);
-    });
-  });
+  connectDB()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`ShopEase server running at http://localhost:${PORT}`);
+      });
+    })
+    .catch(() => process.exit(1));
 }
 
 module.exports = app;

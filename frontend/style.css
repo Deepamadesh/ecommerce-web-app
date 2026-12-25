@@ -1864,3 +1864,243 @@ body.admin-body {
     animation: none !important;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   Homepage Sapphire Blue Palette & Rich Professional Motion
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --bg: #f4f7fc;
+  --surface: #ffffff;
+  --surface-alt: #eaf0fa;
+  --ink: #0a1628;
+  --ink-soft: #263a57;
+  --muted: #5a6f8f;
+  --border: #dce5f2;
+  --border-strong: #c2d2e8;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+}
+
+@keyframes blueGradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes orbDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(28px, -22px) scale(1.06); }
+  66% { transform: translate(-18px, 18px) scale(0.96); }
+}
+
+@keyframes blueShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes subtlePulseGlow {
+  0%, 100% { box-shadow: 0 8px 24px rgba(37, 99, 235, 0.32); }
+  50% { box-shadow: 0 12px 34px rgba(56, 189, 248, 0.48); }
+}
+
+/* Announcement Bar — sleek sapphire gradient */
+.announcement-bar {
+  background: linear-gradient(90deg, #0b1f3a, #1d4ed8, #0284c7, #0b1f3a);
+  background-size: 300% 100%;
+  animation: blueGradientShift 12s ease infinite;
+  color: #f0f9ff;
+}
+.announcement-bar span { color: #7dd3fc; }
+
+/* Navbar accents in blue */
+.logo-mark {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+.badge-count {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+}
+.navbar.scrolled {
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  border-bottom-color: #cbd8eb;
+}
+
+/* Hero — rich animated sapphire & sky blue */
+.hero {
+  background: linear-gradient(125deg, #061326 0%, #0d2b57 38%, #1d4ed8 72%, #0284c7 100%);
+  background-size: 260% 260%;
+  animation: blueGradientShift 14s ease infinite;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, transparent 68%);
+  top: -190px;
+  right: 4%;
+  pointer-events: none;
+  animation: orbDrift 11s ease-in-out infinite;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.36) 0%, transparent 70%);
+  bottom: -160px;
+  left: -60px;
+  pointer-events: none;
+  animation: orbDrift 14s ease-in-out infinite reverse;
+}
+.hero-eyebrow {
+  background: rgba(125, 211, 252, 0.14);
+  border-color: rgba(125, 211, 252, 0.38);
+  color: #bae6fd;
+}
+.hero h1 {
+  background: linear-gradient(90deg, #ffffff 0%, #bae6fd 45%, #ffffff 90%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s backwards,
+             blueShimmer 7s linear infinite;
+}
+.hero-float-icon {
+  background: #eff6ff;
+  color: #2563eb;
+}
+.hero-image-frame {
+  border-color: rgba(186, 230, 253, 0.25);
+  box-shadow: 0 32px 68px rgba(6, 19, 38, 0.45), 0 0 40px rgba(56, 189, 248, 0.18);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-image-frame:hover {
+  transform: translateY(-6px) scale(1.015);
+}
+
+/* Primary/Accent Buttons with Blue Shine & Pulse */
+.btn-accent {
+  background: linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%);
+  border: none;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  animation: subtlePulseGlow 4.5s ease-in-out infinite;
+}
+.btn-accent::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: shineSweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn-accent:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%);
+  transform: translateY(-2px);
+}
+.btn-primary {
+  background: #0a1628;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #1d4ed8;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+}
+
+/* Section headers with crisp animated underline accent */
+.section-eyebrow {
+  color: #2563eb;
+}
+.section-header h2 {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.35rem;
+}
+.section-header h2::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+/* Promo Banner — Sapphire & Electric Cyan */
+.promo-banner {
+  background: linear-gradient(125deg, #0b2a5b 0%, #1d4ed8 52%, #0284c7 100%);
+  background-size: 200% 200%;
+  animation: blueGradientShift 10s ease infinite;
+  box-shadow: 0 20px 44px rgba(29, 78, 216, 0.22);
+}
+.promo-banner p { color: #dbeafe; }
+.promo-code-box {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(186, 230, 253, 0.65);
+}
+.promo-code-box span { color: #bae6fd; }
+.promo-banner:hover {
+  box-shadow: 0 26px 56px rgba(29, 78, 216, 0.3);
+}
+
+/* Cards hover blue glow */
+.category-card:hover,
+.product-card:hover {
+  border-color: #93c5fd;
+  box-shadow: 0 16px 34px rgba(37, 99, 235, 0.13);
+}
+.pill-sale {
+  background: linear-gradient(135deg, #2563eb, #0284c7);
+}
+.pill-new {
+  background: #0a1628;
+}
+.card-wish-btn.active {
+  color: #2563eb;
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+/* Testimonials top bar in blue gradient */
+.testimonial-card::before {
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+.avatar-circle {
+  background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+}
+
+/* Newsletter & Footer in Deep Sapphire */
+.newsletter-box {
+  background: linear-gradient(135deg, #061326 0%, #0f2d5e 58%, #1e40af 100%);
+  background-size: 200% 200%;
+  animation: blueGradientShift 12s ease infinite;
+}
+.newsletter-box::before {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.34) 0%, transparent 70%);
+}
+.site-footer {
+  background: #061326;
+}
+.site-footer .logo-mark {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar, .hero, .hero::before, .hero::after, .hero h1,
+  .btn-accent, .btn-accent::after, .promo-banner, .newsletter-box {
+    animation: none !important;
+  }
+}

@@ -71,20 +71,35 @@ async function apiFetch(path, method = 'GET', body = null) {
   return data;
 }
 
+let currentAdminTab = 'overview';
+
+const TAB_META = {
+  overview: { title: 'Dashboard Overview', subtitle: 'Store performance, sales trend, and live order status.' },
+  products: { title: 'Products & Inventory', subtitle: 'Create, edit, price, and monitor stock across your catalog.' },
+  categories: { title: 'Categories', subtitle: 'Organize storefront departments and product groupings.' },
+  orders: { title: 'Order Management', subtitle: 'Review receipts, track fulfillment, and update order status.' },
+  users: { title: 'Registered Users', subtitle: 'Manage customer accounts, roles, and access status.' }
+};
+
 // ── Auth Gate ────────────────────────────────────────────────
 function showLoginScreen(message = '') {
   document.getElementById('admin-login-screen').style.display = 'grid';
   document.getElementById('admin-app').style.display = 'none';
-  document.getElementById('admin-topbar-user').style.display = 'none';
   document.getElementById('admin-auth-msg').textContent = message;
 }
 
 function showDashboard() {
   document.getElementById('admin-login-screen').style.display = 'none';
-  document.getElementById('admin-app').style.display = '';
-  document.getElementById('admin-topbar-user').style.display = 'flex';
-  document.getElementById('admin-user-name').textContent = currentUser?.name || currentUser?.email || 'Admin';
+  document.getElementById('admin-app').style.display = 'grid';
+  const name = currentUser?.name || currentUser?.email || 'Administrator';
+  document.getElementById('admin-user-name').textContent = name;
+  const avatarEl = document.getElementById('admin-user-avatar');
+  if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
   switchAdminTab('overview');
+}
+
+function refreshCurrentAdminTab() {
+  switchAdminTab(currentAdminTab);
 }
 
 function toggleAdminPwd(btn) {
@@ -152,6 +167,13 @@ async function verifySession() {
 
 // ── Tabs ─────────────────────────────────────────────────────
 function switchAdminTab(tab) {
+  currentAdminTab = tab;
+  const meta = TAB_META[tab] || TAB_META.overview;
+  const titleEl = document.getElementById('adm-page-title');
+  const subEl = document.getElementById('adm-page-subtitle');
+  if (titleEl) titleEl.textContent = meta.title;
+  if (subEl) subEl.textContent = meta.subtitle;
+
   ['overview', 'products', 'categories', 'orders', 'users'].forEach(t => {
     const panel = document.getElementById(`admin-tab-${t}`);
     if (panel) panel.style.display = t === tab ? '' : 'none';

@@ -5,6 +5,7 @@
     { "source": "/admin", "destination": "/frontend/admin.html" },
     { "source": "/admin/(.*)", "destination": "/frontend/admin.html" },
     { "source": "/admin.html", "destination": "/frontend/admin.html" },
+    { "source": "/admin.css", "destination": "/frontend/admin.css" },
     { "source": "/admin.js", "destination": "/frontend/admin.js" },
     { "source": "/style.css", "destination": "/frontend/style.css" },
     { "source": "/app.js", "destination": "/frontend/app.js" },

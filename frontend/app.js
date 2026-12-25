@@ -126,9 +126,9 @@ function navigate(page) {
     toast('Please sign in to continue.');
     page = 'auth';
   }
-  if (page === 'admin' && (!token || currentUser?.role !== 'admin')) {
-    toast('Admin access required.', 'error');
-    page = 'home';
+  if (page === 'admin') {
+    window.location.href = '/admin';
+    return;
   }
 
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
@@ -1122,7 +1122,11 @@ async function handleLogin(e) {
     });
     await establishSession(data);
     toast(`Welcome back, ${currentUser.name}!`, 'success');
-    navigate(currentUser.role === 'admin' ? 'admin' : 'home');
+    if (currentUser.role === 'admin') {
+      window.location.href = '/admin';
+      return;
+    }
+    navigate('home');
   } catch (err) { msg.textContent = err.message; }
 }
 

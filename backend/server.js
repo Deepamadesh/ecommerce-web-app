@@ -35,6 +35,10 @@ app.use('/api/newsletter', require('./routes/newsletter'));
 const frontendPath = path.join(__dirname, '..', 'frontend');
 app.use(express.static(frontendPath));
 
+app.get('/admin', (_req, res) => {
+  res.sendFile(path.join(frontendPath, 'admin.html'));
+});
+
 // Error handling
 app.use('/api', notFound);
 app.use(errorHandler);

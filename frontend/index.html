@@ -47,7 +47,7 @@
           🛒 <span id="cart-badge" class="badge-count" data-count="0">0</span>
         </button>
         <button id="nav-orders" class="icon-btn" style="display:none" onclick="navigate('orders')">Orders</button>
-        <button id="nav-admin" class="icon-btn" style="display:none" onclick="navigate('admin')">Admin</button>
+        <button id="nav-admin" class="icon-btn" style="display:none" onclick="window.location.href='/admin'">Admin</button>
         <button id="nav-profile" class="icon-btn" style="display:none" onclick="navigate('profile')">Account</button>
         <button id="nav-auth" class="btn btn-primary btn-sm" onclick="navigate('auth')">Sign In</button>
         <button id="nav-logout" class="btn btn-outline btn-sm" style="display:none" onclick="logout()">Logout</button>
@@ -63,7 +63,7 @@
       <a href="#cart" onclick="navigate('cart'); toggleMobileMenu(); return false;">Cart</a>
       <a href="#orders" id="m-orders" style="display:none" onclick="navigate('orders'); toggleMobileMenu(); return false;">My Orders</a>
       <a href="#profile" id="m-profile" style="display:none" onclick="navigate('profile'); toggleMobileMenu(); return false;">Account</a>
-      <a href="#admin" id="m-admin" style="display:none" onclick="navigate('admin'); toggleMobileMenu(); return false;">Admin Dashboard</a>
+      <a href="/admin" id="m-admin" style="display:none">Admin Dashboard</a>
     </div>
   </header>
 
